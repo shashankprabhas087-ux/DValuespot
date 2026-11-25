@@ -1,0 +1,195 @@
+import type { Exchange, Sector, Stock } from "@/types/domain";
+
+export const BASE_CATALOGUE_TIMESTAMP = "2026-11-25T10:00:00.000Z";
+
+type StockSeed = readonly [
+  symbol: string,
+  companyName: string,
+  exchange: Exchange,
+  sector: Sector,
+  priceInr: number,
+  prevCloseInr: number,
+  volume: number,
+  avgVolume30d: number | null,
+  marketCapCr: number | null,
+  high52Inr: number,
+  low52Inr: number,
+  overview: string,
+];
+
+const STOCK_SEEDS: readonly StockSeed[] = [
+  // Banking & Finance (16)
+  ["HDFCBANK", "HDFC Bank Ltd.", "NSE", "Banking & Finance", 1742.5, 1721.0, 14820400, 12900000, 1325400, 1794.0, 1363.0, "Simulated private-sector retail and corporate banking leader."],
+  ["ICICIBANK", "ICICI Bank Ltd.", "NSE", "Banking & Finance", 1298.4, 1284.1, 11450200, 10800000, 912300, 1362.0, 985.0, "Simulated diversified private bank with digital lending focus."],
+  ["SBIN", "State Bank of India", "NSE", "Banking & Finance", 834.2, 841.5, 19230100, 16500000, 744500, 912.0, 601.0, "Simulated largest public-sector commercial banking institution."],
+  ["KOTAKBANK", "Kotak Mahindra Bank Ltd.", "NSE", "Banking & Finance", 1768.0, 1752.4, 4820100, 5100000, 351400, 1942.0, 1543.0, "Simulated private bank and wealth-management financial group."],
+  ["AXISBANK", "Axis Bank Ltd.", "NSE", "Banking & Finance", 1164.75, 1179.2, 8640300, 7900000, 360200, 1339.0, 995.0, "Simulated full-service private bank serving retail and SME segments."],
+  ["BAJFINANCE", "Bajaj Finance Ltd.", "NSE", "Banking & Finance", 6894.0, 6780.5, 1450200, 1180000, 426800, 7829.0, 6187.0, "Simulated consumer durable and retail non-banking finance company."],
+  ["BAJAJFINSV", "Bajaj Finserv Ltd.", "NSE", "Banking & Finance", 1685.3, 1672.0, 1820400, 1750000, 268900, 2029.0, 1419.0, "Simulated financial services holding company across lending and insurance."],
+  ["INDUSINDBK", "IndusInd Bank Ltd.", "NSE", "Banking & Finance", 1042.15, 1068.4, 6210500, 4600000, 81200, 1694.0, 992.0, "Simulated commercial bank with vehicle and microfinance portfolio."],
+  ["JIOFIN", "Jio Financial Services Ltd.", "NSE", "Banking & Finance", 332.8, 326.4, 21400900, 18200000, 211400, 394.0, 224.0, "Simulated digital-first financial services and asset-management platform."],
+  ["SBILIFE", "SBI Life Insurance Co. Ltd.", "NSE", "Banking & Finance", 1592.6, 1581.0, 1420300, 1380000, 159600, 1936.0, 1307.0, "Simulated life insurance provider with bancassurance distribution."],
+  ["HDFCLIFE", "HDFC Life Insurance Co. Ltd.", "NSE", "Banking & Finance", 674.9, 682.1, 3290400, 3100000, 145200, 761.0, 511.0, "Simulated long-term protection and retirement insurance provider."],
+  ["BANKBARODA", "Bank of Baroda", "NSE", "Banking & Finance", 246.35, 243.8, 12900400, 11400000, 127400, 298.0, 198.0, "Simulated public-sector bank with domestic and international branches."],
+  ["PNB", "Punjab National Bank", "BSE", "Banking & Finance", 104.6, 106.2, 28400100, 25000000, 119800, 142.0, 79.0, "Simulated nationalized retail and agricultural banking network."],
+  ["CHOLAFIN", "Cholamandalam Investment", "NSE", "Banking & Finance", 1344.2, 1321.0, 1980200, 1640000, 112900, 1652.0, 1011.0, "Simulated vehicle finance and home-equity NBFC."],
+  ["PFC", "Power Finance Corporation", "NSE", "Banking & Finance", 482.5, 474.9, 9820100, 8900000, 159200, 580.0, 342.0, "Simulated specialized lender for power and energy infrastructure."],
+  ["RECLTD", "REC Ltd.", "BSE", "Banking & Finance", 538.4, 545.1, 8450200, 8100000, 141700, 654.0, 378.0, "Simulated infrastructure finance institution for power distribution."],
+
+  // IT & Software (12)
+  ["TCS", "Tata Consultancy Services", "NSE", "IT & Software", 4186.2, 4124.5, 2840100, 2350000, 1514500, 4592.0, 3591.0, "Simulated global IT consulting, cloud, and enterprise software provider."],
+  ["INFY", "Infosys Ltd.", "NSE", "IT & Software", 1894.75, 1868.2, 6820400, 5900000, 786400, 1991.0, 1358.0, "Simulated digital services, AI platforms, and technology consulting firm."],
+  ["HCLTECH", "HCL Technologies Ltd.", "NSE", "IT & Software", 1872.1, 1884.6, 2910400, 2780000, 508100, 1966.0, 1235.0, "Simulated engineering R&D, cloud infrastructure, and enterprise IT firm."],
+  ["WIPRO", "Wipro Ltd.", "NSE", "IT & Software", 584.3, 577.9, 7640200, 6900000, 305400, 608.0, 412.0, "Simulated IT transformation and business process outsourcing provider."],
+  ["TECHM", "Tech Mahindra Ltd.", "NSE", "IT & Software", 1712.4, 1694.8, 2340100, 2150000, 167400, 1775.0, 1163.0, "Simulated telecom-focused IT services and digital engineering company."],
+  ["LTIM", "LTIMindtree Ltd.", "NSE", "IT & Software", 6148.0, 6212.5, 580400, 620000, 182100, 6767.0, 4513.0, "Simulated enterprise cloud, data analytics, and consulting technology firm."],
+  ["PERSISTENT", "Persistent Systems Ltd.", "NSE", "IT & Software", 5892.5, 5764.0, 890200, 710000, 91200, 6190.0, 3232.0, "Simulated product engineering and SaaS modernization specialist."],
+  ["COFORGE", "Coforge Ltd.", "NSE", "IT & Software", 8420.0, 8310.0, 410200, 360000, 56300, 8940.0, 4287.0, "Simulated IT solutions provider for travel, banking, and insurance."],
+  ["MPHASIS", "Mphasis Ltd.", "BSE", "IT & Software", 2964.3, 2998.1, 640100, 680000, 56100, 3239.0, 2212.0, "Simulated cloud and cognitive enterprise services provider."],
+  ["TATAELXSI", "Tata Elxsi Ltd.", "NSE", "IT & Software", 6985.0, 7042.0, 420500, 490000, 43500, 9080.0, 6410.0, "Simulated embedded design and automotive software engineering company."],
+  ["KPITTECH", "KPIT Technologies Ltd.", "NSE", "IT & Software", 1428.6, 1396.2, 2150300, 1720000, 39100, 1928.0, 1280.0, "Simulated software partner for mobility and electric vehicle platforms."],
+  ["OFSS", "Oracle Financial Services", "BSE", "IT & Software", 11840.0, 11710.0, 195400, 180000, 102800, 13220.0, 4120.0, "Simulated core banking software and risk-compliance product vendor."],
+
+  // Oil, Gas & Energy (10)
+  ["RELIANCE", "Reliance Industries Ltd.", "NSE", "Oil, Gas & Energy", 1296.8, 1281.4, 15620400, 13800000, 1754800, 1608.0, 1217.0, "Simulated conglomerate spanning refining, petrochemicals, telecom, and retail."],
+  ["ONGC", "Oil & Natural Gas Corp.", "NSE", "Oil, Gas & Energy", 264.15, 268.9, 18420100, 16900000, 332300, 345.0, 192.0, "Simulated upstream crude oil and natural gas exploration producer."],
+  ["IOC", "Indian Oil Corporation", "NSE", "Oil, Gas & Energy", 142.8, 141.1, 14920300, 14200000, 201600, 196.0, 108.0, "Simulated downstream refining and retail fuel marketing enterprise."],
+  ["BPCL", "Bharat Petroleum Corp.", "NSE", "Oil, Gas & Energy", 304.6, 309.2, 9240100, 8800000, 132100, 376.0, 209.0, "Simulated refining, lubricants, and retail fuel distribution company."],
+  ["GAIL", "GAIL (India) Ltd.", "NSE", "Oil, Gas & Energy", 206.4, 202.8, 13450600, 11900000, 135700, 246.0, 134.0, "Simulated natural gas transmission pipeline and city-gas operator."],
+  ["HINDPETRO", "Hindustan Petroleum Corp.", "NSE", "Oil, Gas & Energy", 392.7, 386.4, 6180200, 5700000, 83500, 457.0, 214.0, "Simulated petroleum refining and fuel retail marketing company."],
+  ["PETRONET", "Petronet LNG Ltd.", "NSE", "Oil, Gas & Energy", 336.5, 339.1, 3210400, 3400000, 50400, 384.0, 202.0, "Simulated liquefied natural gas regasification terminal operator."],
+  ["IGL", "Indraprastha Gas Ltd.", "NSE", "Oil, Gas & Energy", 388.2, 394.6, 2890100, 2600000, 27100, 570.0, 306.0, "Simulated compressed natural gas and piped city-gas distributor."],
+  ["OIL", "Oil India Ltd.", "BSE", "Oil, Gas & Energy", 494.8, 486.2, 4120300, 3800000, 80400, 767.0, 241.0, "Simulated onshore hydrocarbon exploration and pipeline company."],
+  ["MGL", "Mahanagar Gas Ltd.", "BSE", "Oil, Gas & Energy", 1318.4, 1304.0, 690200, 720000, 13020, 1988.0, 1138.0, "Simulated metropolitan natural gas distribution utility."],
+
+  // Healthcare & Pharma (11)
+  ["SUNPHARMA", "Sun Pharmaceutical Ind.", "NSE", "Healthcare & Pharma", 1842.6, 1824.0, 2640100, 2400000, 442100, 1960.0, 1208.0, "Simulated specialty and generic pharmaceutical manufacturer."],
+  ["CIPLA", "Cipla Ltd.", "NSE", "Healthcare & Pharma", 1528.4, 1541.2, 2120300, 2050000, 123400, 1702.0, 1192.0, "Simulated respiratory, chronic therapy, and formulation pharma company."],
+  ["DRREDDY", "Dr. Reddy's Laboratories", "NSE", "Healthcare & Pharma", 1248.9, 1236.4, 1840200, 1750000, 104100, 1421.0, 1084.0, "Simulated global generics and active pharmaceutical ingredients maker."],
+  ["DIVISLAB", "Divi's Laboratories Ltd.", "NSE", "Healthcare & Pharma", 5940.0, 5885.0, 560400, 510000, 157600, 6280.0, 3295.0, "Simulated custom synthesis and API contract manufacturer."],
+  ["APOLLOHOSP", "Apollo Hospitals Ent.", "NSE", "Healthcare & Pharma", 7124.5, 7048.0, 480200, 450000, 102400, 7545.0, 5285.0, "Simulated integrated hospital network, diagnostics, and pharmacy chain."],
+  ["LUPIN", "Lupin Ltd.", "NSE", "Healthcare & Pharma", 2142.3, 2168.0, 1390400, 1320000, 97600, 2312.0, 1185.0, "Simulated branded and complex generic formulations producer."],
+  ["AUROPHARMA", "Aurobindo Pharma Ltd.", "NSE", "Healthcare & Pharma", 1286.5, 1272.1, 1680200, 1600000, 74700, 1592.0, 968.0, "Simulated injectable and oral solid dosage pharmaceutical exporter."],
+  ["TORNTPHARM", "Torrent Pharmaceuticals", "NSE", "Healthcare & Pharma", 3364.0, 3338.5, 420100, 440000, 113800, 3589.0, 2012.0, "Simulated domestic chronic-care branded generics specialist."],
+  ["ZYDUSLIFE", "Zydus Lifesciences Ltd.", "NSE", "Healthcare & Pharma", 984.2, 996.4, 1950300, 1880000, 99000, 1324.0, 628.0, "Simulated discovery-led healthcare and vaccine manufacturer."],
+  ["MAXHEALTH", "Max Healthcare Institute", "NSE", "Healthcare & Pharma", 1042.8, 1018.5, 2410500, 1920000, 101300, 1120.0, 622.0, "Simulated tertiary and quaternary hospital services provider."],
+  ["ALKEM", "Alkem Laboratories Ltd.", "BSE", "Healthcare & Pharma", 5642.0, 5675.0, 210400, 230000, 67400, 6440.0, 4420.0, "Simulated anti-infective and acute-therapy pharmaceutical leader."],
+
+  // Automobile (10)
+  ["MARUTI", "Maruti Suzuki India Ltd.", "NSE", "Automobile", 11420.0, 11295.0, 610200, 560000, 359000, 13680.0, 9832.0, "Simulated passenger vehicle and compact SUV market leader."],
+  ["TATAMOTORS", "Tata Motors Ltd.", "NSE", "Automobile", 794.6, 812.3, 16840200, 14100000, 292400, 1179.0, 653.0, "Simulated commercial, passenger, EV, and luxury vehicle manufacturer."],
+  ["M&M", "Mahindra & Mahindra Ltd.", "NSE", "Automobile", 2986.4, 2934.0, 3420500, 2900000, 371300, 3222.0, 1575.0, "Simulated SUV, electric mobility, and agricultural tractor leader."],
+  ["BAJAJ-AUTO", "Bajaj Auto Ltd.", "NSE", "Automobile", 9640.0, 9580.0, 540200, 520000, 269100, 12774.0, 5980.0, "Simulated commuter, sport motorcycle, and three-wheeler exporter."],
+  ["EICHERMOT", "Eicher Motors Ltd.", "NSE", "Automobile", 4912.5, 4845.0, 720400, 640000, 134600, 5105.0, 3562.0, "Simulated mid-size classic motorcycle and commercial vehicle maker."],
+  ["HEROMOTOCO", "Hero MotoCorp Ltd.", "NSE", "Automobile", 4762.0, 4810.0, 810300, 790000, 95200, 6246.0, 3480.0, "Simulated high-volume two-wheeler and scooter manufacturer."],
+  ["TVSMOTOR", "TVS Motor Company Ltd.", "NSE", "Automobile", 2486.3, 2452.0, 1490200, 1340000, 118100, 2958.0, 1690.0, "Simulated two-wheeler and electric scooter manufacturer."],
+  ["MOTHERSON", "Samvardhana Motherson", "NSE", "Automobile", 168.4, 171.8, 12400500, 11200000, 118400, 217.0, 91.0, "Simulated global automotive wiring harness and component supplier."],
+  ["BHARATFORG", "Bharat Forge Ltd.", "NSE", "Automobile", 1364.5, 1348.2, 1120400, 1080000, 63500, 1805.0, 1072.0, "Simulated precision forging and industrial mobility components maker."],
+  ["ASHOKLEY", "Ashok Leyland Ltd.", "BSE", "Automobile", 226.9, 224.1, 9840200, 9200000, 66600, 264.0, 157.0, "Simulated medium and heavy commercial truck and bus maker."],
+
+  // FMCG & Consumer (12)
+  ["HINDUNILVR", "Hindustan Unilever Ltd.", "NSE", "FMCG & Consumer", 2486.0, 2468.5, 1980400, 1890000, 584100, 3035.0, 2172.0, "Simulated home care, personal care, and packaged foods leader."],
+  ["ITC", "ITC Ltd.", "NSE", "FMCG & Consumer", 478.9, 474.2, 14210500, 13100000, 599200, 528.0, 399.0, "Simulated diversified FMCG, hotels, paperboards, and agri-business group."],
+  ["NESTLEIND", "Nestle India Ltd.", "NSE", "FMCG & Consumer", 2284.5, 2298.0, 920100, 960000, 220200, 2778.0, 2195.0, "Simulated nutrition, dairy, beverage, and confectionery maker."],
+  ["BRITANNIA", "Britannia Industries Ltd.", "NSE", "FMCG & Consumer", 4942.0, 4910.0, 410200, 430000, 119000, 6470.0, 4641.0, "Simulated bakery, biscuit, and dairy packaged food company."],
+  ["TATACONSUM", "Tata Consumer Products", "NSE", "FMCG & Consumer", 964.2, 972.8, 1940300, 1850000, 95400, 1254.0, 882.0, "Simulated tea, coffee, bottled water, and pantry staples brand."],
+  ["DABUR", "Dabur India Ltd.", "NSE", "FMCG & Consumer", 528.4, 523.9, 2410200, 2300000, 93600, 672.0, 489.0, "Simulated ayurvedic healthcare, oral care, and juice producer."],
+  ["GODREJCP", "Godrej Consumer Products", "NSE", "FMCG & Consumer", 1218.5, 1234.0, 1480100, 1410000, 124600, 1541.0, 1024.0, "Simulated household insecticide and personal care consumer firm."],
+  ["MARICO", "Marico Ltd.", "NSE", "FMCG & Consumer", 642.8, 636.4, 2180400, 2010000, 83200, 736.0, 486.0, "Simulated edible oils, hair nourishment, and healthy foods brand."],
+  ["COLPAL", "Colgate-Palmolive India", "NSE", "FMCG & Consumer", 2894.0, 2918.0, 520100, 540000, 78700, 3890.0, 2218.0, "Simulated oral hygiene and personal care consumer company."],
+  ["TITAN", "Titan Company Ltd.", "NSE", "FMCG & Consumer", 3312.5, 3278.0, 1640200, 1520000, 294000, 3867.0, 3055.0, "Simulated branded jewellery, watches, and eyewear lifestyle retailer."],
+  ["TRENT", "Trent Ltd.", "NSE", "FMCG & Consumer", 6842.0, 6695.0, 1580400, 1180000, 243200, 8345.0, 2610.0, "Simulated apparel and value-fashion retail chain operator."],
+  ["VBL", "Varun Beverages Ltd.", "BSE", "FMCG & Consumer", 612.4, 604.8, 5420300, 4800000, 198600, 682.0, 418.0, "Simulated carbonated soft drink and packaged beverage bottler."],
+
+  // Metals & Mining (9)
+  ["TATASTEEL", "Tata Steel Ltd.", "NSE", "Metals & Mining", 148.6, 151.4, 34200500, 31500000, 185400, 184.0, 124.0, "Simulated integrated flat and long steel products manufacturer."],
+  ["JSWSTEEL", "JSW Steel Ltd.", "NSE", "Metals & Mining", 968.4, 954.2, 2410300, 2180000, 236800, 1063.0, 762.0, "Simulated high-capacity domestic and specialty steel producer."],
+  ["HINDALCO", "Hindalco Industries Ltd.", "NSE", "Metals & Mining", 664.2, 672.5, 5820100, 5400000, 149200, 772.0, 496.0, "Simulated aluminium rolling, copper smelting, and downstream alloys firm."],
+  ["VEDL", "Vedanta Ltd.", "NSE", "Metals & Mining", 462.8, 456.1, 11420300, 10800000, 181000, 527.0, 240.0, "Simulated diversified zinc, aluminium, oil, and iron ore producer."],
+  ["COALINDIA", "Coal India Ltd.", "NSE", "Metals & Mining", 424.5, 429.0, 8920400, 8500000, 261600, 543.0, 331.0, "Simulated primary thermal and metallurgical coal mining enterprise."],
+  ["HINDZINC", "Hindustan Zinc Ltd.", "NSE", "Metals & Mining", 514.2, 508.6, 3640200, 3900000, 217200, 807.0, 284.0, "Simulated integrated zinc, lead, and silver mining company."],
+  ["JINDALSTEL", "Jindal Steel & Power", "NSE", "Metals & Mining", 938.5, 926.0, 1980400, 1850000, 95700, 1097.0, 661.0, "Simulated structural steel, rails, and captive power producer."],
+  ["NMDC", "NMDC Ltd.", "NSE", "Metals & Mining", 228.4, 231.9, 10450100, 9800000, 66900, 286.0, 168.0, "Simulated iron ore exploration and mineral mining enterprise."],
+  ["SAIL", "Steel Authority of India", "BSE", "Metals & Mining", 118.2, 120.5, 19400200, 18200000, 48800, 175.0, 89.0, "Simulated public-sector integrated steel manufacturing group."],
+
+  // Infrastructure & Capital Goods (10)
+  ["LT", "Larsen & Toubro Ltd.", "NSE", "Infrastructure & Capital Goods", 3642.8, 3596.0, 2640300, 2320000, 500800, 3963.0, 3175.0, "Simulated engineering, construction, defence, and heavy manufacturing giant."],
+  ["ADANIPORTS", "Adani Ports & SEZ Ltd.", "NSE", "Infrastructure & Capital Goods", 1248.6, 1232.0, 4820400, 4400000, 269700, 1621.0, 814.0, "Simulated private port network, logistics, and maritime infrastructure operator."],
+  ["SIEMENS", "Siemens Ltd.", "NSE", "Infrastructure & Capital Goods", 7184.0, 7092.0, 420300, 390000, 255800, 8129.0, 3668.0, "Simulated industrial automation, smart grid, and mobility technology firm."],
+  ["ABB", "ABB India Ltd.", "NSE", "Infrastructure & Capital Goods", 7420.5, 7490.0, 360200, 370000, 157200, 9149.0, 4345.0, "Simulated electrification, robotics, and industrial motion systems maker."],
+  ["HAL", "Hindustan Aeronautics Ltd.", "NSE", "Infrastructure & Capital Goods", 4386.0, 4310.0, 2840100, 2400000, 293300, 5674.0, 2440.0, "Simulated aerospace manufacturing, avionics, and aircraft maintenance firm."],
+  ["BEL", "Bharat Electronics Ltd.", "NSE", "Infrastructure & Capital Goods", 298.4, 292.1, 22410300, 19500000, 218100, 340.0, 142.0, "Simulated defence electronics, radar, and communication systems maker."],
+  ["BHEL", "Bharat Heavy Electricals", "NSE", "Infrastructure & Capital Goods", 244.6, 248.9, 16820400, 15400000, 85200, 335.0, 148.0, "Simulated power-plant equipment and heavy electrical machinery builder."],
+  ["CGPOWER", "CG Power & Industrial", "NSE", "Infrastructure & Capital Goods", 734.2, 721.8, 3940200, 3500000, 112200, 874.0, 405.0, "Simulated transformers, switchgear, and industrial motors manufacturer."],
+  ["ULTRACEMCO", "UltraTech Cement Ltd.", "NSE", "Infrastructure & Capital Goods", 11240.0, 11160.0, 410500, 380000, 324500, 12145.0, 8680.0, "Simulated grey cement, ready-mix concrete, and building materials leader."],
+  ["GRASIM", "Grasim Industries Ltd.", "BSE", "Infrastructure & Capital Goods", 2642.5, 2668.0, 740200, 760000, 179800, 2877.0, 1952.0, "Simulated cement, specialty chemicals, paints, and viscose staple conglomerate."],
+
+  // Telecom & Media (7)
+  ["BHARTIARTL", "Bharti Airtel Ltd.", "NSE", "Telecom & Media", 1598.4, 1574.2, 7420300, 6400000, 911200, 1779.0, 960.0, "Simulated mobile 5G, broadband, and enterprise telecom connectivity leader."],
+  ["INDUSTOWER", "Indus Towers Ltd.", "NSE", "Telecom & Media", 348.6, 354.2, 6840200, 6100000, 91900, 460.0, 182.0, "Simulated passive wireless telecom tower infrastructure provider."],
+  ["TATACOMM", "Tata Communications Ltd.", "NSE", "Telecom & Media", 1784.2, 1768.0, 680400, 650000, 50800, 2175.0, 1648.0, "Simulated global subsea fiber network and cloud connectivity provider."],
+  ["IDEA", "Vodafone Idea Ltd.", "NSE", "Telecom & Media", 8.45, 8.65, 184200000, 165000000, 58900, 19.1, 6.6, "Simulated pan-India mobile voice and broadband telecom operator."],
+  ["SUNTV", "Sun TV Network Ltd.", "NSE", "Telecom & Media", 742.8, 738.1, 740100, 780000, 29300, 922.0, 594.0, "Simulated regional satellite television broadcasting and OTT network."],
+  ["PVRINOX", "PVR INOX Ltd.", "BSE", "Telecom & Media", 1512.4, 1536.0, 490200, 520000, 14800, 1829.0, 1203.0, "Simulated multiplex cinema exhibition and entertainment operator."],
+  ["ZOMATO", "Zomato Ltd.", "NSE", "Telecom & Media", 268.4, 261.2, 48200400, 39500000, 237100, 298.0, 114.0, "Simulated consumer food delivery, quick-commerce, and dining platform."],
+
+  // Power & Utilities (8)
+  ["NTPC", "NTPC Ltd.", "NSE", "Power & Utilities", 374.6, 371.2, 13420100, 12800000, 363200, 448.0, 258.0, "Simulated largest thermal and renewable power generation utility."],
+  ["POWERGRID", "Power Grid Corp. of India", "NSE", "Power & Utilities", 326.8, 329.4, 14210300, 13600000, 303900, 366.0, 212.0, "Simulated national high-voltage electric transmission grid operator."],
+  ["TATAPOWER", "Tata Power Company Ltd.", "NSE", "Power & Utilities", 422.5, 416.0, 11820400, 10500000, 135000, 494.0, 262.0, "Simulated integrated solar, thermal generation, and EV charging utility."],
+  ["ADANIGREEN", "Adani Green Energy Ltd.", "NSE", "Power & Utilities", 1124.6, 1148.0, 3420500, 3100000, 178100, 2174.0, 960.0, "Simulated utility-scale solar and wind renewable energy developer."],
+  ["ADANIPOWER", "Adani Power Ltd.", "NSE", "Power & Utilities", 542.8, 536.4, 4910200, 4700000, 209300, 895.0, 430.0, "Simulated private thermal power generation company."],
+  ["JSWENERGY", "JSW Energy Ltd.", "NSE", "Power & Utilities", 664.2, 651.0, 3120400, 2800000, 116100, 804.0, 412.0, "Simulated hydro, solar, wind, and energy storage power producer."],
+  ["NHPC", "NHPC Ltd.", "NSE", "Power & Utilities", 84.2, 85.4, 24100300, null, 84600, 118.0, 56.0, "Simulated hydroelectric and renewable power utility with partial mock volume history."],
+  ["TORNTPOWER", "Torrent Power Ltd.", "BSE", "Power & Utilities", 1624.0, 1608.5, 680200, 640000, 78000, 2037.0, 845.0, "Simulated integrated power generation and urban distribution utility."],
+];
+
+export const MOCK_STOCK_CATALOGUE: readonly Stock[] = STOCK_SEEDS.map(
+  (
+    [
+      symbol,
+      companyName,
+      exchange,
+      sector,
+      priceInr,
+      prevCloseInr,
+      volume,
+      avgVolume30d,
+      marketCapCr,
+      high52Inr,
+      low52Inr,
+      overview,
+    ],
+    idx,
+  ) => ({
+    id: `stk-${String(idx + 1).padStart(3, "0")}-${symbol.toLowerCase()}`,
+    symbol,
+    companyName,
+    exchange,
+    sector,
+    overview,
+    simulatedPricePaise: Math.round(priceInr * 100),
+    previousClosePaise: Math.round(prevCloseInr * 100),
+    volume,
+    averageVolume30d: avgVolume30d,
+    marketCapPaise:
+      marketCapCr === null ? null : Math.round(marketCapCr * 10_000_000 * 100),
+    week52HighPaise: Math.round(high52Inr * 100),
+    week52LowPaise: Math.round(low52Inr * 100),
+    dataLabel: "MOCK",
+    updatedAt: BASE_CATALOGUE_TIMESTAMP,
+  }),
+);
+
+export const ALL_SECTORS: readonly Sector[] = [
+  "Banking & Finance",
+  "IT & Software",
+  "Oil, Gas & Energy",
+  "Healthcare & Pharma",
+  "Automobile",
+  "FMCG & Consumer",
+  "Metals & Mining",
+  "Infrastructure & Capital Goods",
+  "Telecom & Media",
+  "Power & Utilities",
+];
