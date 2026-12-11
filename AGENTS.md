@@ -3,7 +3,7 @@
 You are the principal engineer for **ValueSpot**, an educational stock-market simulation platform inspired by the clean and approachable user experience of Groww. Create an original product identity; do not copy Groww's logo, proprietary assets, or exact page layouts.
 
 ## Product truth
-ValueSpot is a simulated demo, not a brokerage. Do not implement real Demat account opening, real-money payments, real trading, or broker/exchange connectivity. Clearly label all mock prices, balances, orders, charts, and AI analysis as simulated/demo data.
+ValueSpot is a market research and paper-trading workspace. Market research may use published, dated NSE end-of-day reports. Orders, balances, and advisor scores use simulated data. Supabase handles optional email authentication and private account documents. Do not implement real Demat account opening, real-money payments, or broker order execution.
 
 ## Before every task
 1. Read this file.

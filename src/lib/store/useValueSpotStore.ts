@@ -1,6 +1,7 @@
 "use client";
 
 import { create } from "zustand";
+import { cloudPaperId, isCloudPaperId } from "@/lib/account/cloudIdentity";
 import {
   createDemoAccountBundle,
   validateLoginInput,
@@ -62,6 +63,9 @@ function extractPersisted(state: ValueSpotStoreState): PersistedAppState {
 export interface ValueSpotStoreState extends PersistedAppState {
   hydrated: boolean;
   corruptRecovered: boolean;
+  cloudReady: boolean;
+  connectCloudPaper: (identity: Pick<User, "id" | "fullName" | "email" | "createdAt">) => void;
+  disconnectCloudPaper: () => void;
   hydrate: () => void;
   dismissCorruptWarning: () => void;
   signupDemoUser: (input: SignupFields) => Promise<Result<User, DomainError>>;
@@ -95,6 +99,42 @@ export const useValueSpotStore = create<ValueSpotStoreState>((set, get) => ({
   ...createEmptyPersistedState(),
   hydrated: false,
   corruptRecovered: false,
+  cloudReady: false,
+
+  connectCloudPaper: (identity) => {
+    get().hydrate();
+    const state = get();
+    const userId = cloudPaperId(identity.id);
+    const accountId = cloudPaperId(`paper-${identity.id}`);
+    const bundle = createDemoAccountBundle({
+      ...identity,
+      userId,
+      accountId,
+      watchlistId: cloudPaperId(`watch-${identity.id}`),
+      passwordHash: "",
+      passwordSalt: "",
+    });
+    const existing = state.accounts.some((account) => account.id === accountId);
+    const next: PersistedAppState = {
+      ...extractPersisted(state),
+      sessionUserId: userId,
+      users: [...state.users.filter((user) => !isCloudPaperId(user.id)), bundle.user],
+      accounts: existing ? state.accounts : [...state.accounts, bundle.account],
+      watchlists: existing ? state.watchlists : { ...state.watchlists, [accountId]: [bundle.defaultWatchlist] },
+    };
+    savePersistedState(next);
+    set({ ...next, cloudReady: true });
+  },
+
+  disconnectCloudPaper: () => {
+    const state = get();
+    const sessionUserId = isCloudPaperId(state.sessionUserId) ? null : state.sessionUserId;
+    set({
+      cloudReady: true,
+      sessionUserId,
+      users: state.users.filter((user) => !isCloudPaperId(user.id)),
+    });
+  },
 
   hydrate: () => {
     if (get().hydrated) return;
@@ -164,7 +204,7 @@ export const useValueSpotStore = create<ValueSpotStoreState>((set, get) => ({
     if (!validated.ok) return validated;
 
     const user = get().users.find(
-      (u) => u.email.toLowerCase() === validated.value.email,
+      (u) => !isCloudPaperId(u.id) && u.email.toLowerCase() === validated.value.email,
     );
     if (!user) {
       return err({

@@ -1,38 +1,27 @@
 import type { Metadata } from "next";
+import "@fontsource-variable/plus-jakarta-sans";
 import "./globals.css";
+import "./workspace.css";
 import { StoreHydrator } from "@/components/providers/StoreHydrator";
 import { AppHeader } from "@/components/layout/AppHeader";
 import { CorruptDataBanner } from "@/components/layout/CorruptDataBanner";
 
 export const metadata: Metadata = {
-  title: "ValueSpot — Simulated Stock Market Learning Platform",
-  description:
-    "Educational Indian stock market simulation demo with virtual funds and explainable analysis.",
+  title: "ValueSpot | Indian Markets & Paper Trading",
+  description: "Follow NSE end-of-day stock prices and indices, manage your watchlist, and practise trading Indian equities with virtual funds.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body className="min-h-screen antialiased">
+    <html lang="en-IN" data-scroll-behavior="smooth">
+      <body className="antialiased">
         <StoreHydrator />
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-slate-900 focus:px-3 focus:py-2 focus:text-xs focus:font-medium focus:text-white"
-        >
-          Skip to main content
-        </a>
-        <div className="flex min-h-screen flex-col">
+        <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-lg focus:bg-slate-900 focus:px-3 focus:py-2 focus:text-xs focus:font-medium focus:text-white">Skip to main content</a>
+        <div className="app-shell">
           <AppHeader />
           <CorruptDataBanner />
-          <main id="main-content" className="flex-1">{children}</main>
-          <footer className="border-t border-slate-200 bg-white px-4 py-4 text-center text-xs text-slate-400">
-            ValueSpot — Educational demo only. Not a brokerage. No real
-            money involved. All data is simulated.
-          </footer>
+          <main id="main-content">{children}</main>
+          <footer className="workspace-footer"><strong>ValueSpot</strong><span>NSE end-of-day market data · Paper trades use virtual funds</span></footer>
         </div>
       </body>
     </html>

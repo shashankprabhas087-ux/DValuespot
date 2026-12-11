@@ -7,9 +7,9 @@ description: Apply when implementing authentication, account data, storage, form
 
 - Treat browser-only demo authentication and local storage as prototype-only, not production security.
 - Never store plaintext passwords.
-- Do not collect PAN, Aadhaar, bank credentials, OTPs, or real financial documents.
+- Store optional supporting files only in the authenticated, private Supabase vault. Never collect bank credentials or OTPs in the application. Keep identity verification and brokerage outside the upload flow.
 - Do not expose secrets in client-side code.
 - Validate and sanitize user-controlled input.
 - Avoid unsafe HTML injection and insecure dynamic code execution.
 - Clearly document that client-side demo data can be modified by the user and is not authoritative.
-- If multi-user production support is proposed, stop and document the required trusted backend, server-side authorization, secure sessions, and data protection before implementation.
+- Use Supabase session verification and owner-scoped storage policies for cloud accounts. Keep the browser-only paper state separate from access control and private files.

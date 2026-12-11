@@ -1,5 +1,13 @@
 # System Architecture
 
+## Market workspace and Supabase extension
+
+The application keeps the paper-market state model documented below and adds two independent data paths. The market API uses dated NSE close reports for research pages. It caches published reports and uses a bundled snapshot when the archive is unavailable. The paper trade ticket and advisor continue to use the simulated data.
+
+When configured, Supabase Auth verifies member email identities and the browser links a stable local paper account to that identity. Supabase Storage authorizes requests with its user JWT. The migration restricts private objects to the authenticated account's UUID prefix. The app stores records under randomized object names. Financial state remains browser-local. See the README for project configuration.
+
+
+
 ## 1. Architecture Approach
 Use a modular, frontend-first layered architecture for the browser demo. All financial calculations, validation rules, and recommendation scoring live in pure TypeScript domain modules completely decoupled from React, Next.js, and browser storage, enabling a future trusted backend swap without rewriting business logic.
 

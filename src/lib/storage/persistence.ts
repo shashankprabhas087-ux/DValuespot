@@ -1,3 +1,4 @@
+import { isCloudPaperId } from "@/lib/account/cloudIdentity";
 import { BASE_CATALOGUE_TIMESTAMP } from "@/data/stocks";
 import type { MarketTickState, PersistedAppState } from "@/types/domain";
 
@@ -121,7 +122,11 @@ export function loadPersistedState(): {
 export function savePersistedState(state: PersistedAppState): void {
   if (typeof window === "undefined") return;
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      ...state,
+      users: state.users.filter((user) => !isCloudPaperId(user.id)),
+      sessionUserId: isCloudPaperId(state.sessionUserId) ? null : state.sessionUserId,
+    }));
   } catch {
     // Storage write errors are handled gracefully without crashing UI
   }
