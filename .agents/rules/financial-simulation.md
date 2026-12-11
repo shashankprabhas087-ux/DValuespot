@@ -5,8 +5,8 @@ description: Apply whenever implementing prices, orders, wallet, holdings, portf
 
 # Financial Simulation Rule
 
-- This product is a simulation only; never connect to a broker or exchange.
-- Use mock data and label it clearly.
+- Keep order execution and portfolio valuation simulated. Market research may read published market reports.
+- Label mock data and real market data with their respective sources.
 - Enforce positive quantities and valid stock symbols.
 - Reject buys above available virtual cash and sells above available holdings.
 - Ensure completed trades update wallet, holdings, orders, and transaction ledger atomically within the app's state model.

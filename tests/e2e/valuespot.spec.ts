@@ -6,8 +6,8 @@ test.describe("ValueSpot end-to-end user journeys", () => {
   }) => {
     // 1. Landing page & demo disclosure
     await page.goto("/");
-    await expect(page.getByText(/SIMULATED DEMO/i)).toBeVisible();
-    await expect(page.getByRole("heading", { name: /ValueSpot/i })).toBeVisible();
+    await expect(page.getByText("NSE end-of-day", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Market overview" })).toBeVisible();
 
     // 2. AuthGuard redirects unauthenticated user from /dashboard to /login
     await page.goto("/dashboard");
@@ -25,13 +25,14 @@ test.describe("ValueSpot end-to-end user journeys", () => {
 
     // 4. Browse stocks, search TCS, open detail page
     await page.goto("/stocks");
-    await expect(page.getByText(/105 simulated Indian equities/i)).toBeVisible();
-    await page.getByLabel("Search stocks").fill("TCS");
+    await expect(page.getByText(/NSE equities with published closing prices/i)).toBeVisible();
+    await page.getByRole("textbox", { name: "Search stocks" }).fill("TCS");
     await page.getByRole("link", { name: /TCS/i }).first().click();
     await page.waitForURL("**/stocks/TCS");
     await expect(page.getByRole("heading", { name: "TCS" })).toBeVisible();
 
     // Switch chart timeframe and add to watchlist
+    await page.getByRole("button", { name: "Simulation", exact: true }).click();
     await page.getByRole("button", { name: "1Y", exact: true }).click();
     await page.getByRole("button", { name: /Add to My Watchlist/i }).click();
     await expect(
@@ -108,12 +109,12 @@ test.describe("ValueSpot end-to-end user journeys", () => {
 
     // Check /profile page
     await page.goto("/profile");
-    await expect(page.getByText("Aarav Tester")).toBeVisible();
+    await expect(page.getByRole("main").getByText("Aarav Tester")).toBeVisible();
 
     // Mobile viewport check
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto("/stocks");
-    await expect(page.getByRole("heading", { name: "Mock Stock Catalogue" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Stocks" })).toBeVisible();
   });
 
   test("handles 404 unknown stock, corrupt storage recovery, limit execution via mock tick, and demo reset", async ({
@@ -159,5 +160,26 @@ test.describe("ValueSpot end-to-end user journeys", () => {
     await expect(page.getByRole("dialog")).toBeVisible();
     await page.getByRole("button", { name: /Confirm Reset/i }).click();
     await page.waitForURL("**/login");
+  });
+
+  test("explores real NSE data, changes chart ranges, and searches from mobile", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("heading", { name: "Market overview" })).toBeVisible();
+    await expect(page.locator(".market-chart .recharts-surface")).toBeVisible();
+    await page.getByRole("button", { name: /NIFTY BANK/ }).click();
+    await expect(page.getByRole("button", { name: /NIFTY BANK/ })).toHaveAttribute("aria-pressed", "true");
+    await page.getByRole("button", { name: "3M" }).click();
+    await expect(page.getByRole("button", { name: "3M" })).toHaveAttribute("aria-pressed", "true");
+    await page.getByRole("button", { name: "Losers" }).click();
+    await expect(page.getByRole("button", { name: "Losers" })).toHaveAttribute("aria-pressed", "true");
+
+    await page.setViewportSize({ width: 375, height: 812 });
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
+    await page.getByRole("button", { name: /Search stocks/ }).click();
+    await page.getByRole("textbox", { name: "Search by stock or company" }).fill("TCS");
+    await page.getByRole("textbox", { name: "Search by stock or company" }).press("Enter");
+    await page.waitForURL("**/stocks/TCS");
+    await expect(page.getByRole("heading", { name: "Price history" })).toBeVisible();
+    await expect(page.getByText("Paper execution price")).toBeVisible();
   });
 });

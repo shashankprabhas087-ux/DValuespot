@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { MOCK_STOCK_CATALOGUE } from "@/data/stocks";
 import { useValueSpotStore } from "@/lib/store/useValueSpotStore";
+import { loadPersistedState } from "@/lib/storage/persistence";
 import { INITIAL_VIRTUAL_CASH_PAISE } from "@/utils/format";
 
 describe("ValueSpot store integration", () => {
@@ -99,5 +100,39 @@ describe("ValueSpot store integration", () => {
       password: "Password123",
     });
     expect(goodLogin.ok).toBe(true);
+  });
+
+  it("reconnects a cloud member to the same local paper account without persisting the cloud identity", () => {
+    const identity = {
+      id: "fixture-cloud-user",
+      email: "cloud@example.invalid",
+      fullName: "Cloud Fixture",
+      createdAt: "2026-12-11T00:00:00Z",
+    };
+
+    const store = useValueSpotStore.getState();
+    store.connectCloudPaper(identity);
+    const account = useValueSpotStore.getState().accounts[0]!;
+    const stock = MOCK_STOCK_CATALOGUE[0]!;
+    expect(store.submitOrder({
+      stockId: stock.id,
+      side: "BUY",
+      orderType: "MARKET",
+      quantity: 1,
+      limitPricePaise: null,
+      clientRequestId: "cloud-paper-fixture",
+    }).ok).toBe(true);
+
+    store.disconnectCloudPaper();
+    expect(useValueSpotStore.getState().sessionUserId).toBeNull();
+    const persisted = loadPersistedState().state;
+    expect(persisted.users).toEqual([]);
+    expect(persisted.sessionUserId).toBeNull();
+    expect(persisted.holdings[account.id]?.[0]?.quantity).toBe(1);
+
+    store.connectCloudPaper(identity);
+    expect(useValueSpotStore.getState().accounts).toHaveLength(1);
+    expect(useValueSpotStore.getState().accounts[0]?.virtualCashPaise)
+      .toBe(INITIAL_VIRTUAL_CASH_PAISE - stock.simulatedPricePaise);
   });
 });

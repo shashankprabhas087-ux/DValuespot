@@ -3,10 +3,12 @@
 > Update this file at the end of every development phase. Only mark items complete after implementation and verification.
 
 ## Current phase
-Phase 9 complete — Full educational stock-market simulation built, verified with lint, strict TypeScript typecheck, Vitest unit/integration tests, production Next.js build, and Playwright Chromium E2E tests.
+
+Market workspace upgrade. The redesigned desktop and mobile workspace includes NSE closing reports, a real-data stock catalogue, and optional Supabase Auth with private document storage.
 
 ## Product scope
-Demo-only stock market simulation. No real brokerage, real Demat account, or real-money transactions.
+
+Market research and educational paper trading. Orders use virtual funds, and the document vault stores supporting files for signed-in accounts. Brokerage, Demat, and identity verification are outside this implementation.
 
 ## Phase checklist
 - [x] 0. Inspect workspace and establish harness files
@@ -20,26 +22,14 @@ Demo-only stock market simulation. No real brokerage, real Demat account, or rea
 - [x] 8. QA, accessibility, security review, and tests
 - [x] 9. Final polish, documentation, and demo walkthrough
 
-## Decisions
-- Product name: ValueSpot
-- Reference: Groww (inspiration for usability only)
-- Approved stack: Next.js 16 App Router, React 19, TypeScript (strict), Tailwind CSS v4, shadcn/ui conventions, Recharts, Lucide icons, Zustand, Vitest, Playwright
-- Initial market universe: 105 Indian equities across 10 sectors, with NSE/BSE labels in mock data
-- Initial virtual balance: ₹1,00,000 (`10,000,000` paise)
-- Initial data source: local mock/sample data (deterministic seeded chart series across `1D`, `1W`, `1M`, `1Y`, `5Y`)
-- Trading: simulated only; `totalCostPaise` is integer source of truth to prevent paise rounding drift; ₹0 demo charges
-- Auth & route model: public `/`, `/stocks`, `/stocks/[symbol]`; demo-account-gated `/dashboard`, `/portfolio`, `/orders`, `/watchlist`, `/advisor`, `/profile` using Web Crypto PBKDF2 in browser `localStorage`
+## Current implementation
 
-## Verification summary (latest run)
-- `npm.cmd run lint` — ESLint passed with 0 errors and 0 warnings.
-- `npm.cmd run typecheck` — TypeScript `tsc --noEmit` passed with 0 errors.
-- `npm.cmd test` — Vitest passed all 9 test suites (23 tests across domain math, trading invariants, portfolio valuation, market ticks, advisor scoring/grounding, auth validation, price series determinism, persistence corruption recovery, and store integration).
-- `npm.cmd run build` — Next.js production build succeeded cleanly across all 12 routes.
-- `npm.cmd run test:e2e` — Playwright Chromium E2E tests passed (covering landing, auth guard, signup, stock search/chart/watchlist, market buy, limit order + cancel, limit execution via mock tick, partial sell, portfolio/sector allocation, orders/transactions ledger, AI advisor compare & unavailable-metric guard, persistence across reload, corrupt storage banner, 404 page, and demo data reset).
+- Next.js 16 App Router, React 19, Tailwind v4, Recharts, Lucide, and Zustand.
+- Published NSE index and equity closing reports are served through `/api/market` with a dated snapshot fallback.
+- The original 105-stock simulator still uses integer-paise virtual trading, weighted-average cost, and explicit mock market ticks.
+- Cloud accounts use verified Supabase email sessions and a user-scoped private storage bucket. Paper portfolios and sessions for the local demo use the original browser store.
+- The application can run in browser demo mode when Supabase is unconfigured. Supabase project migration, email redirect configuration, and mail delivery require a project administrator.
 
-## Known limitations
-- No verified real-time market feed; quotes and mock ticks are deterministic local simulations.
-- No real brokerage, KYC, or Demat integration; virtual funds only.
-- AI advisor uses transparent rule-based scoring and strictly local data grounding rather than an external LLM or financial data feed.
-- Browser-only `localStorage` persistence and prototype Web Crypto PBKDF2 authentication can be inspected/modified by the user and are not production multi-user security.
-- `git` CLI is not installed in this environment (installation failed due to administrator elevation requirement); `.gitignore` is prepared, while git repository initialization remains pending `git` availability.
+## Verification
+
+Production build, ESLint, TypeScript, 30 Vitest tests, and all three Playwright journeys passed. Private document operations passed a browser test with Supabase API fixtures. The migration and owner-only access rules passed isolated PostgreSQL checks. Hosted document upload requires the migration to be applied in the target Supabase project.

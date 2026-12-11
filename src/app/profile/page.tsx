@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import { isCloudPaperId } from "@/lib/account/cloudIdentity";
 import { AuthGuard } from "@/components/auth/AuthGuard";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -21,6 +23,7 @@ function ProfileContent() {
   const accounts = useValueSpotStore((s) => s.accounts);
   const resetDemoData = useValueSpotStore((s) => s.resetDemoData);
 
+  const signedIntoCloud = isCloudPaperId(sessionUserId);
   const user = users.find((u) => u.id === sessionUserId);
   const account = accounts.find((a) => a.userId === sessionUserId);
   const [confirmOpen, setConfirmOpen] = useState(false);
@@ -34,9 +37,9 @@ function ProfileContent() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <User className="h-5 w-5 text-slate-400" />
-              Demo Account
+              {signedIntoCloud ? "ValueSpot Account" : "Demo Account"}
             </CardTitle>
-            <CardDescription>Prototype authentication — not production security</CardDescription>
+            <CardDescription>{signedIntoCloud ? "Email verified with Supabase" : "Browser-only demo authentication"}</CardDescription>
           </CardHeader>
           <CardContent>
             <dl className="space-y-2 text-sm">
@@ -75,16 +78,12 @@ function ProfileContent() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <ul className="space-y-1 text-xs text-slate-600">
-              <li>• All data is stored in your browser&apos;s localStorage and is <strong>user-editable</strong>.</li>
-              <li>• Password is hashed with PBKDF2-SHA256 (Web Crypto) — <strong>not</strong> production-grade server auth.</li>
-              <li>• No PAN, Aadhaar, bank details, or real financial documents are collected.</li>
-              <li>• No real Demat account exists. This is an educational simulation only.</li>
-            </ul>
+            <p className="text-xs leading-relaxed text-slate-600">Paper trades, cash, and watchlists are saved on this browser. {signedIntoCloud ? "Your account and private documents are managed by Supabase." : "Create a Supabase-backed account when the vault is configured to store documents."}</p>
+            {signedIntoCloud && <Link href="/documents" className="market-link mt-3">Open document vault</Link>}
           </CardContent>
         </Card>
 
-        <Card className="border-red-200">
+        {!signedIntoCloud && <Card className="border-red-200">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-red-700">
               <AlertTriangle className="h-5 w-5" /> Reset Demo Data
@@ -99,7 +98,7 @@ function ProfileContent() {
               <RefreshCw className="mr-1 h-4 w-4" /> Reset Everything
             </Button>
           </CardContent>
-        </Card>
+        </Card>}
       </div>
 
       <Dialog

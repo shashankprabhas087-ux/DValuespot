@@ -6,7 +6,7 @@ import { useValueSpotStore } from "@/lib/store/useValueSpotStore";
 import { Loader2 } from "lucide-react";
 
 export function AuthGuard({ children }: { children: ReactNode }) {
-  const hydrated = useValueSpotStore((s) => s.hydrated);
+  const hydrated = useValueSpotStore((s) => s.hydrated && s.cloudReady);
   const sessionUserId = useValueSpotStore((s) => s.sessionUserId);
   const router = useRouter();
 
